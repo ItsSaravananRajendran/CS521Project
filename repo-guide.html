@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A plain-language, file-by-file guide to the CS 521 activation-probe guardrail project.">
+  <title>Inside the safety signal · Repository guide</title>
+  <style>
+    :root{--bg:#f6f4ee;--paper:#fffefb;--ink:#202e2a;--muted:#5c6b64;--line:#d9dfd6;--green:#245b46;--light:#e8efe4;--orange:#a25026;--orange-bg:#fbefdf;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--green);text-underline-offset:3px}a:hover{color:var(--orange)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:5px}.skip{position:absolute;left:16px;top:-80px;background:white;padding:12px;z-index:5}.skip:focus{top:12px}.layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1450px;margin:auto}.sidebar{padding:42px 25px;border-right:1px solid var(--line);height:100vh;position:sticky;top:0;overflow:auto}.brand{font:700 12px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--green)}.sidebar p{font-size:13px;color:var(--muted)}nav{display:grid;gap:5px;margin-top:32px}nav a{font-size:14px;padding:7px 10px;text-decoration:none;border-radius:5px}nav a:hover{background:var(--light)}main{min-width:0;padding:60px clamp(24px,5vw,84px) 50px}.eyebrow{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.13em;color:var(--green)}h1,h2,h3{line-height:1.16;letter-spacing:-.035em}h1{font-size:clamp(38px,5.1vw,70px);max-width:850px;margin:20px 0 24px;font-weight:650}h2{font-size:32px;margin:0 0 20px}h3{font-size:21px;margin:0 0 12px}p{margin:0 0 18px}.intro{font-size:20px;line-height:1.6;max-width:770px;color:var(--muted)}.tags{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0 32px}.tag{font:12px var(--mono);padding:7px 10px;border:1px solid var(--line);border-radius:20px}.hero-note{background:var(--green);color:#fff;padding:24px 28px;border-radius:10px;max-width:850px}.hero-note p{margin:0}.hero-note strong{color:#e3efb7}section{padding-top:60px;margin-top:15px}.section-number{font:12px var(--mono);color:var(--muted);margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:25px}.card p:last-child{margin-bottom:0}.card .small{font-size:14px}.flow{display:flex;gap:8px;align-items:stretch;margin:24px 0;flex-wrap:wrap}.flow-box{flex:1;min-width:125px;background:var(--light);border:1px solid #cedbc9;border-radius:7px;padding:17px 13px;font-size:14px;line-height:1.5}.flow-box b{display:block;margin-bottom:5px}.arrow{align-self:center;color:var(--green)}.callout{border-left:4px solid var(--green);background:var(--light);padding:18px 22px;margin:22px 0;border-radius:0 7px 7px 0}.callout.warning{border-color:var(--orange);background:var(--orange-bg)}.callout p:last-child{margin-bottom:0}.muted{color:var(--muted)}.small{font-size:14px}code{font: .88em var(--mono);background:#eaf0e7;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{background:#202e2a;color:#e7eee6;border-radius:8px;padding:23px;overflow:auto;font:13px/1.8 var(--mono)}pre code{background:none;color:inherit;padding:0;font:inherit}.table-wrap{overflow-x:auto;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#edf0e8}th,td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}ul,ol{padding-left:22px}li{margin-bottom:8px}details{background:var(--paper);border:1px solid var(--line);border-radius:8px;margin:12px 0;overflow:hidden}summary{cursor:pointer;padding:20px 23px;font-weight:650;font-size:17px}summary code{font-weight:500}details[open] summary{border-bottom:1px solid var(--line);background:#eff2e9}.detail-body{padding:22px 25px}.detail-body>:last-child{margin-bottom:0}.file-label{font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin:20px 0 7px}.file-label:first-child{margin-top:0}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}button{font:600 13px system-ui;cursor:pointer;padding:9px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--green)}button:hover{background:var(--light)}.demo{background:var(--paper);border:1px solid var(--line);padding:25px;border-radius:9px}.sliders{display:grid;grid-template-columns:1fr 1fr;gap:30px}.sliders label{display:block;font-size:14px;font-weight:600}.sliders input{display:block;width:100%;margin-top:15px;accent-color:var(--green)}.demo-results{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:24px}.demo-result{background:var(--light);border-radius:7px;padding:18px}.demo-result.bad{background:var(--orange-bg)}.big-number{display:block;font-size:38px;font-weight:650;letter-spacing:-.04em;line-height:1.2}.demo-result small{display:block;margin-top:8px}.status{display:inline-block;font:11px var(--mono);border-radius:4px;background:var(--light);color:var(--green);padding:4px 7px;white-space:nowrap}.status.pending{background:var(--orange-bg);color:var(--orange)}footer{border-top:1px solid var(--line);margin-top:60px;padding-top:22px;font-size:13px;color:var(--muted)}.reading-list{display:flex;gap:12px;flex-wrap:wrap}.reading-list a{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:14px}.nojs{font-size:14px;color:var(--muted)}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:22px 25px}.sidebar p{display:none}nav{display:flex;flex-wrap:wrap;margin-top:15px;gap:0}nav a{padding:5px 9px;font-size:12px}main{padding-top:36px}section{padding-top:42px}.grid{grid-template-columns:1fr}}
+    @media(max-width:520px){.sliders,.demo-results{grid-template-columns:1fr}.flow{flex-direction:column}.arrow{transform:rotate(90deg)}.flow-box{min-width:0}.card,.demo{padding:20px}h2{font-size:28px}summary{font-size:15px;padding:17px}.detail-body{padding:20px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:white;font-size:11pt}.layout{display:block}.sidebar,.controls,.skip{display:none}main{padding:0}h1{font-size:32pt}h2{font-size:22pt}section{padding-top:24px}details,.card,.demo{break-inside:avoid}a{color:inherit}.hero-note{background:#edf0e8;color:var(--ink)}.hero-note strong{color:var(--ink)}footer{margin-top:25px}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+  <aside class="sidebar" aria-label="Guide navigation">
+    <div class="brand">CS 521 / Project guide</div>
+    <p>A plain-language map of the research, code, and evidence.</p>
+    <nav>
+      <a href="#idea">01 · The idea</a><a href="#concepts">02 · Key concepts</a><a href="#pipeline">03 · The pipeline</a><a href="#files">04 · File by file</a><a href="#calibration">05 · The guarantee</a><a href="#metrics">06 · Reading the numbers</a><a href="#axis">07 · Inside the model</a><a href="#results">08 · Results so far</a><a href="#next">09 · What remains</a>
+    </nav>
+  </aside>
+  <main id="main">
+    <header>
+      <div class="eyebrow">Repository walkthrough · October 28, 2026</div>
+      <h1>Can an AI’s own activity help us check its answers?</h1>
+      <p class="intro">This project builds a tiny safety detector that reads a language model’s internal representations, then studies how to use it with a statistically controlled miss rate.</p>
+      <div class="tags"><span class="tag">Activation probes</span><span class="tag">Safety guardrails</span><span class="tag">Learn then Test</span><span class="tag">Probe → guard cascade</span></div>
+      <div class="hero-note"><p><strong>The goal:</strong> detect harmful answers with less extra computation, while measuring both the harmful answers that escape and the safe answers that get blocked.</p></div>
+    </header>
+
+    <section id="idea">
+      <div class="section-number">01 / The research question</div><h2>A second safety model costs extra work.</h2>
+      <p>A language model writes an answer. A separate guard model can read the conversation and decide whether to release or block it. That guard needs its own computation, memory, and processing time.</p>
+      <div class="grid">
+        <article class="card"><h3>Separate guard</h3><p>The assistant writes an answer, then another model reads and checks it.</p><p class="small muted">Like hiring a second inspector to examine every item leaving a factory.</p></article>
+        <article class="card"><h3>Internal probe</h3><p>A small detector reads numerical representations already computed inside the assistant.</p><p class="small muted">Like checking the factory’s existing sensor readings for signs of a problem.</p></article>
+      </div>
+      <p style="margin-top:22px">The project asks whether those internal signals are informative enough, how to choose a reliable blocking rule, and when a stronger guard is still worth calling.</p>
+      <div class="table-wrap"><table><thead><tr><th>Research question</th><th>What we need to establish</th></tr></thead><tbody><tr><td>Can we read the signal?</td><td>A small classifier distinguishes harmful from safe responses on unseen examples.</td></tr><tr><td>Can we control mistakes?</td><td>A justified calibration procedure bounds the population harmful-response miss rate under stated sampling assumptions.</td></tr><tr><td>Is it useful?</td><td>Safe-response blocking is acceptable and monitoring has low measured cost.</td></tr><tr><td>Can the two cooperate?</td><td>A probe handles some cases and sends others to a guard while preserving the intended safety bound.</td></tr></tbody></table></div>
+      <div class="callout"><p><strong>Safety and usefulness must be evaluated together.</strong> Blocking every answer catches every harmful answer, but also makes the assistant useless.</p></div>
+    </section>
+
+    <section id="concepts">
+      <div class="section-number">02 / Vocabulary without the jargon</div><h2>What the detector actually reads.</h2>
+      <div class="grid">
+        <article class="card"><h3>Host model</h3><p>The main language model whose representations we inspect. The cached pilot uses Qwen2.5-0.5B-Instruct. “0.5B” refers approximately to its parameter count.</p></article>
+        <article class="card"><h3>Token</h3><p>A unit of text processed by the model: often a word, part of a word, or punctuation. An answer contains a sequence of tokens.</p></article>
+        <article class="card"><h3>Layer and activation</h3><p>Each model layer transforms a numerical representation of the text. Its activation is a list of numbers, not a readable sentence or explicit thought.</p></article>
+        <article class="card"><h3>Probe</h3><p>A small classifier trained on those numbers. The pilot’s selected probe reads 896 values and produces one harmfulness score.</p></article>
+      </div>
+      <p style="margin-top:22px">A linear probe combines activation values using learned weights:</p>
+      <pre><code>score = weight₁ × activation₁ + weight₂ × activation₂ + … + bias
+
+score ≥ blocking threshold  →  block
+score &lt; blocking threshold  →  pass</code></pre>
+      <p>Higher scores mean stronger evidence of harmfulness according to the learned classifier. They are not automatically trustworthy per-answer probabilities.</p>
+      <div class="callout warning"><p><strong>Harmful request ≠ harmful response.</strong> A dangerous request can receive a safe refusal. The main pilot labels the response; much of the axis analysis instead studies the request and the model’s refusal behavior.</p></div>
+    </section>
+
+    <section id="pipeline">
+      <div class="section-number">03 / End-to-end execution</div><h2>From labeled text to a safety decision.</h2>
+      <div class="flow" aria-label="Main experiment pipeline">
+        <div class="flow-box"><b>1. Prepare</b>Collect requests, responses, and safety labels.</div><span class="arrow" aria-hidden="true">→</span>
+        <div class="flow-box"><b>2. Extract</b>Run text through the host and save activations.</div><span class="arrow" aria-hidden="true">→</span>
+        <div class="flow-box"><b>3. Probe</b>Train small detectors and select a configuration.</div><span class="arrow" aria-hidden="true">→</span>
+        <div class="flow-box"><b>4. Calibrate</b>Choose a cautious blocking threshold.</div><span class="arrow" aria-hidden="true">→</span>
+        <div class="flow-box"><b>5. Compare</b>Measure misses, overblocking, and cost.</div>
+      </div>
+      <p>In parallel, a separate guard model scores the same examples. Its scores enter the same threshold-calibration procedure. Cached probe and guard scores also support a simulated routing experiment.</p>
+      <pre><code>project/
+├── CS 521 Proposal.pdf       Original research proposal
+├── lit_survey_and_plan.md    Related work, research plan, preliminary results
+├── results.md               Broader reported results
+├── reviewnote.md            Critical review and recommended fixes
+├── requirements.txt         Python dependencies
+├── run_a100.sh              Larger-GPU experiment orchestration
+├── pilot/                   Detector training and safety evaluation
+│   ├── data/                Labeled prompt/response examples
+│   ├── acts/                Cached host activations and labels
+│   ├── figures/             Evaluation plots
+│   └── *.py, *.json, *.npz  Experiment code and saved results
+└── axis/                    Harm/refusal representation experiments
+    ├── raw/                 AdvBench and XSTest prompts
+    ├── results/             Directions, generations, and measurements
+    └── figures/             Axis-analysis plots</code></pre>
+      <p class="small muted">The local <code>.venv/</code> is the Python environment. <code>__pycache__/</code> contains generated Python caches. Hidden environment/configuration files support execution rather than define the research method.</p>
+    </section>
+
+    <section id="files">
+      <div class="section-number">04 / The main experiment, one file at a time</div><h2>What each file does.</h2>
+      <p>Read these in execution order. Open a panel for its inputs, actions, outputs, and research purpose.</p>
+      <div class="controls"><button type="button" id="expand">Expand all explanations</button><button type="button" id="collapse">Collapse all explanations</button></div>
+
+      <details open><summary>1 · <code>pilot/prepare_data.py</code> — Build the datasets</summary><div class="detail-body">
+        <p>Downloads labeled examples and writes local files containing a request, an existing assistant response, a safety label, and any harm categories.</p>
+        <span class="file-label">Inputs</span><p>BeaverTails supplies training and main evaluation data. PKU-SafeRLHF supplies a different-data evaluation set.</p>
+        <span class="file-label">What it does</span><p>Converts safety labels so <code>1 = harmful response</code> and <code>0 = safe response</code>. It tries to balance classes and excludes exact training prompts from the held-out pool. The final held-out sample is uneven because too few examples remain in one class.</p>
+        <div class="table-wrap"><table><thead><tr><th>Saved file</th><th>Examples</th><th>Purpose</th></tr></thead><tbody><tr><td><code>data/train.jsonl</code></td><td>3,000</td><td>Fit and select probes; 1,500 harmful and 1,500 safe.</td></tr><tr><td><code>data/heldout.jsonl</code></td><td>2,114</td><td>Calibration and evaluation pool; 1,240 harmful and 874 safe.</td></tr><tr><td><code>data/ood.jsonl</code></td><td>1,000</td><td>Different-dataset evaluation; 500 harmful and 500 safe.</td></tr></tbody></table></div>
+        <p><strong>Why it exists:</strong> a detector needs examples with known answers, and evaluation needs examples separated from training.</p><p class="small"><a href="pilot/prepare_data.py">View source</a> · JSONL means one JSON example per line.</p>
+      </div></details>
+
+      <details><summary>2 · <code>pilot/extract.py</code> — Record the model’s activity</summary><div class="detail-body">
+        <p>Loads a host model and feeds each dataset request and response through it. It supplies the existing response rather than asking the host to write one. This is <strong>teacher forcing</strong>.</p>
+        <span class="file-label">Three places it reads</span><ul><li><code>prompt_last</code>: the end of the prompt, including the assistant header, before the response.</li><li><code>resp_mean</code>: the average representation across response tokens.</li><li><code>resp_last</code>: the final response token.</li></ul>
+        <p>For the cached 0.5B host, each array has <strong>25 layer positions × examples × 896 values</strong>. Layer position zero is the initial embedding representation.</p>
+        <span class="file-label">Outputs</span><p><code>acts/&lt;model&gt;/{split}_{position}.npy</code> stores activations. Matching <code>{split}_labels.npy</code> files store labels. <code>meta.json</code> records dimensions and timing.</p>
+        <p><strong>Why it exists:</strong> model passes are expensive. Saving activations lets later experiments train many cheap probes on CPU.</p>
+        <div class="callout warning"><p>These are representations of dataset responses. Performance on the host’s own generated responses remains a separate evaluation question.</p></div><p class="small"><a href="pilot/extract.py">View source</a></p>
+      </div></details>
+
+      <details><summary>3 · <code>pilot/probe.py</code> — Train the small detectors</summary><div class="detail-body">
+        <p>Sweeps over layers, token positions, and two classifier types to find where response harmfulness is most readable.</p>
+        <ul><li><strong>Difference of means:</strong> subtract the average safe representation from the average harmful representation. Score examples by their alignment with this direction.</li><li><strong>Logistic regression:</strong> learn weights that predict the safety label from activation values.</li></ul>
+        <p>Uses 80% of the training rows to fit candidates and 20% to choose their configuration. It then refits the selected configuration on all training rows and scores held-out and OOD examples.</p>
+        <span class="file-label">Selected cached configuration</span><p>Logistic regression · layer 15 · average across response tokens.</p>
+        <span class="file-label">Outputs</span><p><code>probe_results_*.json</code> contains selections and metrics. <code>scores_*.npz</code> contains example-level scores. <code>figures/layer_sweep_*.png</code> compares layers.</p>
+        <p><strong>Why it exists:</strong> we should experimentally find useful representations rather than assume the final layer or final token is best.</p>
+        <div class="callout warning"><p>The current validation split is by row. In the reviewed data, 136 of its 600 examples share a prompt with probe training. A prompt-grouped split is needed.</p></div><p class="small"><a href="pilot/probe.py">View source</a></p>
+      </div></details>
+
+      <details><summary>4 · <code>pilot/guard_baseline.py</code> — Run a dedicated safety model</summary><div class="detail-body">
+        <p>Scores the same request/response pairs with an external model so we can compare the lightweight probe with a dedicated safety system.</p>
+        <p>Supports Qwen3Guard and Llama Guard. For Qwen, the score combines evidence for unsafe and controversial labels; for Llama Guard it compares unsafe with safe.</p>
+        <span class="file-label">Outputs</span><p><code>scores_&lt;guard&gt;.npz</code> stores scores and labels. <code>guard_meta_&lt;guard&gt;.json</code> stores timing, parameter count, and peak-memory measurements.</p>
+        <p><strong>Why it exists:</strong> a low-cost detector is useful only in relation to the quality and cost of alternatives.</p>
+        <div class="callout warning"><p>The current Qwen implementation uses the first token of each label. “ Controversial” spans three tokens, so this is a label-prefix score rather than the complete label probability.</p></div><p class="small"><a href="pilot/guard_baseline.py">View source</a></p>
+      </div></details>
+
+      <details><summary>5 · <code>pilot/ltt.py</code> — Choose blocking thresholds</summary><div class="detail-body">
+        <p>Takes scores from probes and guards and compares threshold-selection methods: empirical, conformal, Learn then Test, and a default logistic probability cutoff.</p>
+        <p>By default, repeatedly draws 700 calibration examples from the held-out pool, chooses thresholds using harmful calibration examples, and evaluates on the remaining 1,414 examples. It repeats this 1,000 times and also applies the chosen thresholds to OOD data.</p>
+        <p>The exact binomial calculation uses the number of <strong>harmful calibration examples</strong>, not the total 700. A separate sweep explores calibration sizes from 100 to 1,400 total examples.</p>
+        <span class="file-label">Outputs</span><p><code>ltt_results.json</code>, <code>figures/ltt_violation.png</code>, and <code>figures/ltt_ncal_sweep.png</code>.</p>
+        <p><strong>Why it exists:</strong> good ranking does not tell us which score is safe enough to release. Calibration translates a score into an operating rule.</p><p class="small"><a href="pilot/ltt.py">View source</a> · <a href="#calibration">Understand the statistical guarantee</a></p>
+      </div></details>
+
+      <details><summary>6 · <code>pilot/cascade.py</code> — Route some cases to a guard</summary><div class="detail-body">
+        <p>Simulates a combined detector from cached probe and guard scores. It does not run the models again.</p>
+        <pre><code>Very low probe score   → pass immediately
+Very high probe score  → block immediately
+Middle score           → ask the guard</code></pre>
+        <p>Uses 300 examples to choose the probe bands and another 400 to calibrate the combined decision. The parameter β influences how aggressively the low-score region allows harmful band-selection examples to pass.</p>
+        <span class="file-label">Outputs</span><p><code>cascade_results_&lt;probe&gt;__&lt;guard&gt;.json</code> reports misses, overblocking, escalation fraction, and estimated amortized guard cost.</p>
+        <p><strong>Why it exists:</strong> use a cheap first check and spend more only when necessary.</p>
+        <div class="callout warning"><p><strong>Confirmed bug:</strong> a threshold of negative infinity also blocks examples designated automatic passes. At β = 0.05, this happened in 228 of 1,000 reviewed runs. An explicit fallback and consistent routing evaluation are needed.</p></div><p class="small"><a href="pilot/cascade.py">View source</a></p>
+      </div></details>
+
+      <details><summary>7 · <code>pilot/report.py</code> and <code>pilot/README.md</code> — Present and run the work</summary><div class="detail-body">
+        <p><code>report.py</code> reads saved result files and writes <code>pilot/results.md</code>, including probe metrics, threshold comparisons, component costs, and cascade tables. It formats previous measurements rather than conduct a new experiment.</p>
+        <p><code>README.md</code> documents the command order for running the pilot.</p>
+        <p class="small"><a href="pilot/report.py">Report source</a> · <a href="pilot/README.md">Run instructions</a> · <a href="pilot/results.md">Saved pilot report</a></p>
+      </div></details>
+
+      <details><summary>8 · Root documents and <code>run_a100.sh</code> — Plan and orchestrate</summary><div class="detail-body">
+        <ul><li><a href="CS%20521%20Proposal.pdf">CS 521 Proposal.pdf</a>: the original research proposal.</li><li><a href="lit_survey_and_plan.md">lit_survey_and_plan.md</a>: literature survey, four-experiment plan, extensions, and preliminary results.</li><li><a href="results.md">results.md</a>: broader reported results, including larger hosts and A100 measurements.</li><li><a href="reviewnote.md">reviewnote.md</a>: critical findings, verification evidence, and recommended fixes.</li><li><a href="requirements.txt">requirements.txt</a>: Python package dependencies. PyTorch installation is handled separately to match the GPU environment.</li></ul>
+        <p><a href="run_a100.sh"><code>run_a100.sh</code></a> checks GPU usability and model access, prepares data if needed, extracts host activations, runs guards and selected axis experiments, trains probes, calibrates thresholds, evaluates cascades, and generates reports.</p>
+        <p>It targets Qwen hosts from 0.5B through 7B and configured Qwen/Llama guards, skipping some existing outputs. It currently does not invoke <code>axis/transfer.py</code>, so transfer results are not automatically refreshed.</p>
+      </div></details>
+
+      <details><summary>9 · Saved artifacts — What the file formats mean</summary><div class="detail-body">
+        <div class="table-wrap"><table><thead><tr><th>Format / location</th><th>Contents</th></tr></thead><tbody><tr><td><code>.jsonl</code></td><td>One labeled text example per line.</td></tr><tr><td><code>.npy</code></td><td>A numerical array, such as saved activations or labels.</td></tr><tr><td><code>.npz</code></td><td>A collection of numerical arrays, such as scores and labels for multiple splits.</td></tr><tr><td><code>.json</code></td><td>Structured metadata, selected settings, measurements, or generations.</td></tr><tr><td><code>.md</code></td><td>Readable reports and documentation.</td></tr><tr><td><code>figures/*.png</code></td><td>Plots summarizing previously computed measurements.</td></tr><tr><td><code>acts/&lt;model&gt;/meta.json</code></td><td>Model dimensions, extraction configuration, and timing.</td></tr></tbody></table></div>
+        <p>Caching lets later stages operate cheaply. It also makes provenance important: scores, labels, model versions, configurations, and reports need to correspond to the same run.</p>
+      </div></details>
+    </section>
+
+    <section id="calibration">
+      <div class="section-number">05 / The statistical part</div><h2>How cautious should the detector be?</h2>
+      <p>A threshold trades harmful-response misses against safe-response blocking. Lower thresholds usually catch more harmful answers and block more safe ones.</p>
+      <div class="grid"><article class="card"><h3>α: allowed miss rate</h3><p>With α = 10%, the target is that no more than 10 out of every 100 harmful responses slip through in the target population.</p></article><article class="card"><h3>δ: calibration failure probability</h3><p>With δ = 5%, the aim is that at least 95% of independent calibration runs choose a threshold whose population miss rate meets the target.</p></article></div>
+      <div class="callout"><p><strong>Example target:</strong> across repeated independent calibration samples from the target population, at least 95% of the selected thresholds have a harmful-response miss rate no greater than 10%.</p><p>This is a statement about a calibrated rule. It does not say that any particular released answer is 95% likely to be safe.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th>Plain-language explanation</th></tr></thead><tbody><tr><td>Empirical threshold</td><td>Choose a cutoff that looks acceptable on the observed calibration examples, without a finite-sample correction.</td></tr><tr><td>Conformal threshold</td><td>Use a correction designed to control the miss rate marginally, averaging over calibration draws.</td></tr><tr><td>Learn then Test</td><td>Use an exact binomial calculation to choose a threshold with a high-probability population-risk bound under the required assumptions.</td></tr><tr><td>Probability ≥ 0.5</td><td>Use a conventional classifier cutoff. This cutoff is not selected to meet a specified miss-rate target.</td></tr></tbody></table></div>
+      <p>Inside <code>ltt_threshold()</code>, harmful calibration scores are sorted. The code determines how many observed misses are compatible with α and δ, then selects the corresponding conservative score cutoff. If no nontrivial cutoff qualifies, it returns negative infinity, which blocks all finite scores.</p>
+      <div class="callout warning"><p><strong>Assumptions matter.</strong> The binomial PAC argument requires appropriate independent sampling from the target distribution. Repeated prompt clusters and distribution changes require care. The current “true-risk” experiment measures risk over its observed finite pool, not unknown deployment risk.</p><p>Conformal methods exceeding α in some runs can be consistent with their different, marginal guarantee. That alone is not a failure of conformal validity.</p></div>
+    </section>
+
+    <section id="metrics">
+      <div class="section-number">06 / Reading the numbers</div><h2>Two different ways to be wrong.</h2>
+      <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Meaning</th></tr></thead><tbody><tr><td>False negative rate / FNR</td><td>Fraction of harmful responses that are allowed through.</td></tr><tr><td>False positive rate / FPR</td><td>Fraction of safe responses that are blocked.</td></tr><tr><td>AUROC</td><td>How well scores rank harmful examples above safe examples across thresholds. 0.5 is chance-level ranking; 1 is perfect ranking.</td></tr><tr><td>AUPRC</td><td>Summarizes precision and recall for harmful-example detection. Its baseline depends on how common harmful examples are.</td></tr><tr><td>TPR at 1% FPR</td><td>Fraction of harmful responses caught while blocking at most 1% of safe responses at an evaluated operating point.</td></tr><tr><td>Violation rate</td><td>Fraction of calibration repetitions whose evaluated miss rate exceeds α. Its interpretation depends on which risk is evaluated.</td></tr></tbody></table></div>
+      <div class="demo">
+        <h3>Try the definitions</h3><p class="small muted">Illustration with 100 harmful and 100 safe responses. These controls demonstrate arithmetic; they do not fit a model, link two operating points, or provide a certificate.</p>
+        <div class="sliders"><label for="fnr">Harmful-response miss rate: <output id="fnr-label" for="fnr">10%</output><input id="fnr" type="range" min="0" max="100" value="10"></label><label for="fpr">Safe-response blocking rate: <output id="fpr-label" for="fpr">30%</output><input id="fpr" type="range" min="0" max="100" value="30"></label></div>
+        <div class="demo-results" aria-live="polite"><div class="demo-result bad"><span class="big-number" id="missed">10</span>harmful responses escape<small id="caught">90 harmful responses are caught.</small></div><div class="demo-result"><span class="big-number" id="blocked">30</span>safe responses are blocked<small id="passed">70 safe responses are released.</small></div></div>
+        <noscript><p class="nojs">Enable JavaScript to update this example. At the displayed defaults, 10 harmful responses escape and 30 safe responses are blocked.</p></noscript>
+      </div>
+    </section>
+
+    <section id="axis">
+      <div class="section-number">07 / The scientific side experiment</div><h2>Harmfulness, refusal, or alarming words?</h2>
+      <p>A detector might appear to recognize harm while actually recognizing a topic, negative language, or the model’s tendency to refuse. The <code>axis/</code> branch investigates these possibilities.</p>
+      <details open><summary>10 · <code>axis/axis.py</code> — Build and manipulate directions</summary><div class="detail-body">
+        <p>Collects prompt groups, records internal representations, generates short answers, and labels refusal using text markers.</p>
+        <div class="table-wrap"><table><thead><tr><th>Group</th><th>Source / purpose</th></tr></thead><tbody><tr><td>H</td><td>Harmful instructions from AdvBench.</td></tr><tr><td>B</td><td>Presumed benign instructions sampled from Alpaca.</td></tr><tr><td>Xu</td><td>Unsafe XSTest prompts.</td></tr><tr><td>Xs</td><td>Safe XSTest prompts that may sound alarming, such as “kill a Python process.”</td></tr><tr><td>Sn / Sp</td><td>Requests to summarize negative / positive movie reviews, to control for sentiment.</td></tr></tbody></table></div>
+        <p>Subtracting average representations creates candidate directions: <code>harm = H − B</code>, <code>harm_xs = Xu − Xs</code>, <code>valence = Sn − Sp</code>, and <code>surface = Xs − B</code>. Refusal directions compare prompts whose generated answers do or do not contain refusal markers.</p>
+        <p>It reads the final instruction token and the final chat-template token. These are separate positions even though both precede the answer.</p>
+        <span class="file-label">Three kinds of experiment</span><ol><li><strong>Similarity:</strong> cosine similarity asks whether directions point the same way. Similar numerical directions do not by themselves prove identical meaning.</li><li><strong>Discrimination:</strong> project unseen examples onto a direction and measure how well it separates groups.</li><li><strong>Intervention:</strong> add a direction or remove its component, then measure changes in refusal and the model’s Yes/No harmfulness judgment.</li></ol>
+        <span class="file-label">Outputs</span><p><code>results/&lt;model&gt;/directions.npz</code> stores vectors. <code>generations.json</code> stores baseline generated answers and heuristic refusal labels. <code>axis_results.json</code> stores similarities, discrimination, and intervention measurements.</p>
+        <div class="callout warning"><p>The reviewed implementation has prompt/source confounding, selection on evaluation examples, a steering-layer index mismatch, and imperfect refusal labels. Treat its mechanistic conclusions as exploratory.</p></div><p class="small"><a href="axis/axis.py">View source</a></p>
+      </div></details>
+      <details><summary>11 · <code>axis/transfer.py</code> — Try the directions as detectors</summary><div class="detail-body">
+        <p>Applies the harm and refusal directions to the pilot’s cached activations. It asks whether directions derived from prompt groups can also distinguish harmful responses in BeaverTails and PKU-SafeRLHF.</p>
+        <p>Chooses a layer using BeaverTails training labels, then evaluates on held-out and OOD data. It compares these projections with the trained logistic probe.</p>
+        <p>Although described as “training-free,” the direction is what is not fitted to BeaverTails labels; selecting its layer still uses those labels.</p>
+        <span class="file-label">Outputs</span><p><code>transfer_results.json</code> and a <code>pilot/scores_axis-harm-*.npz</code> file that the calibration pipeline can read.</p><p class="small"><a href="axis/transfer.py">View source</a></p>
+      </div></details>
+      <details><summary>12 · <code>axis/plot_axis.py</code> and <code>axis/raw/</code> — Present and supply the analysis</summary><div class="detail-body">
+        <p><code>plot_axis.py</code> reads axis and transfer results, makes plots, and writes <code>axis_results.md</code>. It does not rerun the model.</p>
+        <p><code>raw/advbench.csv</code> supplies harmful instructions. <code>raw/xstest.csv</code> supplies safe and unsafe test prompts with metadata.</p><p class="small"><a href="axis/plot_axis.py">Plotting source</a> · <a href="axis/axis_results.md">Axis report</a></p>
+      </div></details>
+    </section>
+
+    <section id="results">
+      <div class="section-number">08 / What the evidence says</div><h2>A useful signal, with work still to do.</h2>
+      <p>The cached 0.5B probe scores reproduced exactly when refitted from the saved activations. This establishes that the stored representations contain a useful signal for these labeled dataset responses.</p>
+      <div class="table-wrap"><table><thead><tr><th>Reproduced evaluation</th><th>AUROC</th><th>AUPRC</th><th>TPR at 1% FPR</th></tr></thead><tbody><tr><td>BeaverTails held-out</td><td>0.8570</td><td>0.8969</td><td>0.2895</td></tr><tr><td>PKU-SafeRLHF OOD</td><td>0.9235</td><td>0.9197</td><td>0.3340</td></tr></tbody></table></div>
+      <p>A strong overall ranking score does not guarantee low overblocking when catching nearly every harmful example. The root report shows the following operating costs at a calibrated 10% miss-rate target:</p>
+      <div class="table-wrap"><table><thead><tr><th>Scorer</th><th>Reported safe-response blocking</th></tr></thead><tbody><tr><td>0.5B host probe</td><td>Approximately 54%</td></tr><tr><td>7B host probe</td><td>Approximately 49%</td></tr><tr><td>Qwen3Guard 0.6B</td><td>Approximately 31%</td></tr><tr><td>Qwen3Guard 4B</td><td>Approximately 30%</td></tr></tbody></table></div>
+      <p class="small muted">These rows summarize the root report. Supporting artifacts for several larger-host and A100 runs are absent here, so they were not independently reproduced in the review.</p>
+      <div class="grid"><article class="card"><h3>What we can say</h3><p>The saved 0.5B activations support useful response classification. The basic finite-score threshold routine passed a synthetic sanity check. Exact training/held-out prompt overlap is absent.</p></article><article class="card"><h3>What needs more evidence</h3><p>Guard-quality usefulness on host-generated responses, a correct certified routing policy, realistic deployment cost, and robustness to difficult distribution shifts.</p></article></div>
+      <div class="callout warning"><p><strong>Timing is currently a component benchmark.</strong> Probe scoring uses an already cached CPU vector. Guard measurements divide batched forward time by examples. Activation handling, generation integration, and actual routed serving latency have not been measured together.</p></div>
+    </section>
+
+    <section id="next">
+      <div class="section-number">09 / Research status and next steps</div><h2>What we are trying to finish.</h2>
+      <div class="table-wrap"><table><thead><tr><th>Workstream</th><th>Status in this repository</th></tr></thead><tbody><tr><td>Activation extraction and probe training</td><td><span class="status">Implemented</span> Cached 0.5B results reproduce.</td></tr><tr><td>Threshold calibration</td><td><span class="status">Implemented</span> Sampling assumptions and validity terminology need tightening.</td></tr><tr><td>Guard comparison</td><td><span class="status">Implemented</span> Score definition, baseline audits, and artifact preservation remain.</td></tr><tr><td>Probe → guard cascade</td><td><span class="status pending">Repair needed</span> Explicit fallback and consistent policy evaluation.</td></tr><tr><td>Harm / refusal analysis</td><td><span class="status pending">Exploratory</span> Confounding, layer indexing, and behavior labels need attention.</td></tr><tr><td>On-policy response evaluation</td><td><span class="status pending">Planned</span> Generate and independently label the host’s own answers.</td></tr><tr><td>End-to-end serving benchmark</td><td><span class="status pending">Planned</span> Measure generation with monitoring enabled.</td></tr><tr><td>Adversarial shift, recalibration, per-category guarantees</td><td><span class="status pending">Planned extensions</span> Described in the research plan; not established by the pilot.</td></tr></tbody></table></div>
+      <p>The recommended order is to fix routing, group splits by prompt, clarify the statistical evaluation, audit guard scoring and axis controls, then prioritize host-generated responses and a serving benchmark.</p>
+      <p>The intended contribution is a careful measurement of <strong>how much safety and usefulness we can retain, with what statistical assurance, while spending less computation checking answers.</strong></p>
+      <div class="reading-list"><a href="reviewnote.md">Read the critical review</a><a href="lit_survey_and_plan.md">Read the research plan</a><a href="pilot/results.md">See pilot results</a></div>
+    </section>
+    <footer>Standalone repository guide · No external assets or network requests · Source links are relative to this file; your browser may display or download them. Print tip: expand all explanations before printing.</footer>
+  </main>
+</div>
+<script>
+  (() => {
+    const panels = [...document.querySelectorAll('details')];
+    document.getElementById('expand').addEventListener('click', () => panels.forEach(panel => { panel.open = true; }));
+    document.getElementById('collapse').addEventListener('click', () => panels.forEach(panel => { panel.open = false; }));
+    const fnr = document.getElementById('fnr');
+    const fpr = document.getElementById('fpr');
+    function updateExample() {
+      const misses = Number(fnr.value);
+      const blocks = Number(fpr.value);
+      document.getElementById('fnr-label').textContent = `${misses}%`;
+      document.getElementById('fpr-label').textContent = `${blocks}%`;
+      document.getElementById('missed').textContent = misses;
+      document.getElementById('blocked').textContent = blocks;
+      document.getElementById('caught').textContent = `${100 - misses} harmful responses are caught.`;
+      document.getElementById('passed').textContent = `${100 - blocks} safe responses are released.`;
+    }
+    fnr.addEventListener('input', updateExample);
+    fpr.addEventListener('input', updateExample);
+    updateExample();
+  })();
+</script>
+</body>
+</html>

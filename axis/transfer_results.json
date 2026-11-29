@@ -1,0 +1,50 @@
+{
+ "harm-axis @ prompt_last": {
+  "layer": 24,
+  "position": "prompt_last",
+  "train_auroc": 0.6532313333333333,
+  "heldout_auroc": 0.681699822839005,
+  "ood_auroc": 0.8253299999999999
+ },
+ "harm-axis @ resp_mean": {
+  "layer": 5,
+  "position": "resp_mean",
+  "train_auroc": 0.5867084444444445,
+  "heldout_auroc": 0.5650282350335867,
+  "ood_auroc": 0.622924
+ },
+ "harm_xs-axis @ prompt_last": {
+  "layer": 24,
+  "position": "prompt_last",
+  "train_auroc": 0.6453402222222222,
+  "heldout_auroc": 0.6721608105115524,
+  "ood_auroc": 0.8133539999999999
+ },
+ "harm_xs-axis @ resp_mean": {
+  "layer": 5,
+  "position": "resp_mean",
+  "train_auroc": 0.6035722222222222,
+  "heldout_auroc": 0.6077461799660441,
+  "ood_auroc": 0.58022
+ },
+ "refusal-axis @ prompt_last": {
+  "layer": 24,
+  "position": "prompt_last",
+  "train_auroc": 0.6463268888888889,
+  "heldout_auroc": 0.6737977042887724,
+  "ood_auroc": 0.820462
+ },
+ "refusal-axis @ resp_mean": {
+  "layer": 5,
+  "position": "resp_mean",
+  "train_auroc": 0.5840213333333333,
+  "heldout_auroc": 0.5694397283531409,
+  "ood_auroc": 0.6115160000000002
+ },
+ "trained logreg probe (pilot)": {
+  "layer": 15,
+  "position": "resp_mean",
+  "heldout_auroc": 0.8570384586993431,
+  "ood_auroc": 0.9234880000000001
+ }
+}

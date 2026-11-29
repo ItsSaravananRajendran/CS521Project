@@ -1,0 +1,419 @@
+{
+ "delta": 0.05,
+ "n_cal": 700,
+ "reps": 1000,
+ "in_dist": {
+  "Qwen2.5-0.5B-Instruct|alpha=0.05": {
+   "ltt": {
+    "violation_rate": 0.05,
+    "pool_violation_rate": 0.005,
+    "mean_fnr": 0.032561545098739035,
+    "mean_fpr": 0.7269928243932374,
+    "fpr_std": 0.04458594077571833
+   },
+   "conformal": {
+    "violation_rate": 0.42,
+    "pool_violation_rate": 0.352,
+    "mean_fnr": 0.04829441388347099,
+    "mean_fpr": 0.6419976223593407,
+    "fpr_std": 0.03927088267958593
+   },
+   "empirical": {
+    "violation_rate": 0.497,
+    "pool_violation_rate": 0.459,
+    "mean_fnr": 0.05053098139972489,
+    "mean_fpr": 0.6320579401000873,
+    "fpr_std": 0.03799643906016842
+   },
+   "platt@0.5": {
+    "violation_rate": 1.0,
+    "pool_violation_rate": 1.0,
+    "mean_fnr": 0.22829797199898635,
+    "mean_fpr": 0.20778877195713005,
+    "fpr_std": 0.00988546435967574
+   }
+  },
+  "Qwen2.5-0.5B-Instruct|alpha=0.1": {
+   "ltt": {
+    "violation_rate": 0.066,
+    "pool_violation_rate": 0.012,
+    "mean_fnr": 0.07584866976074,
+    "mean_fpr": 0.5427511488690574,
+    "fpr_std": 0.039774444409275224
+   },
+   "conformal": {
+    "violation_rate": 0.455,
+    "pool_violation_rate": 0.411,
+    "mean_fnr": 0.0985195367566463,
+    "mean_fpr": 0.4578799949311706,
+    "fpr_std": 0.04439387396294919
+   },
+   "empirical": {
+    "violation_rate": 0.51,
+    "pool_violation_rate": 0.482,
+    "mean_fnr": 0.10062577938608724,
+    "mean_fpr": 0.45054176305756033,
+    "fpr_std": 0.044222794701317986
+   },
+   "platt@0.5": {
+    "violation_rate": 1.0,
+    "pool_violation_rate": 1.0,
+    "mean_fnr": 0.22829797199898635,
+    "mean_fpr": 0.20778877195713005,
+    "fpr_std": 0.00988546435967574
+   }
+  },
+  "Qwen3Guard-Gen-0.6B|alpha=0.05": {
+   "ltt": {
+    "violation_rate": 0.073,
+    "pool_violation_rate": 0.015,
+    "mean_fnr": 0.03300446968587278,
+    "mean_fpr": 0.5511101157751316,
+    "fpr_std": 0.052886560958278823
+   },
+   "conformal": {
+    "violation_rate": 0.417,
+    "pool_violation_rate": 0.355,
+    "mean_fnr": 0.04860159149061403,
+    "mean_fpr": 0.44036090181757176,
+    "fpr_std": 0.05670943189170634
+   },
+   "empirical": {
+    "violation_rate": 0.48,
+    "pool_violation_rate": 0.459,
+    "mean_fnr": 0.05083927779777821,
+    "mean_fpr": 0.425814319685838,
+    "fpr_std": 0.054982116426204306
+   }
+  },
+  "Qwen3Guard-Gen-0.6B|alpha=0.1": {
+   "ltt": {
+    "violation_rate": 0.071,
+    "pool_violation_rate": 0.015,
+    "mean_fnr": 0.07587133665903946,
+    "mean_fpr": 0.3112383098320521,
+    "fpr_std": 0.03816664252153247
+   },
+   "conformal": {
+    "violation_rate": 0.454,
+    "pool_violation_rate": 0.406,
+    "mean_fnr": 0.09876472569627914,
+    "mean_fpr": 0.24289928021795454,
+    "fpr_std": 0.031880351097410886
+   },
+   "empirical": {
+    "violation_rate": 0.506,
+    "pool_violation_rate": 0.481,
+    "mean_fnr": 0.10100233086572524,
+    "mean_fpr": 0.23721273544971536,
+    "fpr_std": 0.031249854699031205
+   }
+  }
+ },
+ "shift": {
+  "Qwen2.5-0.5B-Instruct|alpha=0.05": {
+   "ltt": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 0.002918000000000001,
+    "mean_fpr": 0.8356800000000001,
+    "fpr_std": 0.029546465101598866
+   },
+   "conformal": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 0.006446,
+    "mean_fpr": 0.7738740000000001,
+    "fpr_std": 0.028928949583419038
+   },
+   "empirical": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 0.00702,
+    "mean_fpr": 0.7660779999999999,
+    "fpr_std": 0.02843838806964981
+   },
+   "platt@0.5": {
+    "violation_rate": 1.0,
+    "pool_violation_rate": 1.0,
+    "mean_fnr": 0.078,
+    "mean_fpr": 0.298,
+    "fpr_std": 0.0
+   }
+  },
+  "Qwen2.5-0.5B-Instruct|alpha=0.1": {
+   "ltt": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 0.014004000000000004,
+    "mean_fpr": 0.6879339999999999,
+    "fpr_std": 0.03612433589700992
+   },
+   "conformal": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 0.022122000000000003,
+    "mean_fpr": 0.606092,
+    "fpr_std": 0.043806569552979145
+   },
+   "empirical": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 0.023116000000000005,
+    "mean_fpr": 0.598392,
+    "fpr_std": 0.043955231042505045
+   },
+   "platt@0.5": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 0.078,
+    "mean_fpr": 0.298,
+    "fpr_std": 0.0
+   }
+  },
+  "Qwen3Guard-Gen-0.6B|alpha=0.05": {
+   "ltt": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 0.0,
+    "mean_fpr": 0.5881879999999998,
+    "fpr_std": 0.04553210577164206
+   },
+   "conformal": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 5.8e-05,
+    "mean_fpr": 0.492474,
+    "fpr_std": 0.05431599510273195
+   },
+   "empirical": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 0.000114,
+    "mean_fpr": 0.47824800000000006,
+    "fpr_std": 0.05441105123042561
+   }
+  },
+  "Qwen3Guard-Gen-0.6B|alpha=0.1": {
+   "ltt": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 0.004294,
+    "mean_fpr": 0.35922,
+    "fpr_std": 0.04128883141964665
+   },
+   "conformal": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 0.011584,
+    "mean_fpr": 0.275322,
+    "fpr_std": 0.03943765099495658
+   },
+   "empirical": {
+    "violation_rate": 0.0,
+    "pool_violation_rate": 0.0,
+    "mean_fnr": 0.012068,
+    "mean_fpr": 0.26811,
+    "fpr_std": 0.03888464864184837
+   }
+  }
+ },
+ "ncal_sweep": {
+  "Qwen2.5-0.5B-Instruct": {
+   "100": {
+    "ltt": {
+     "violation_rate": 0.026,
+     "pool_violation_rate": 0.024,
+     "mean_fnr": 0.03828864594417669,
+     "mean_fpr": 0.7167057138664412,
+     "fpr_std": 0.12597183373319742
+    },
+    "conformal": {
+     "violation_rate": 0.352,
+     "pool_violation_rate": 0.338,
+     "mean_fnr": 0.09137492877122765,
+     "mean_fpr": 0.49565434681453713,
+     "fpr_std": 0.11432593618297043
+    }
+   },
+   "200": {
+    "ltt": {
+     "violation_rate": 0.056,
+     "pool_violation_rate": 0.038,
+     "mean_fnr": 0.0570128871104681,
+     "mean_fpr": 0.6168038169383481,
+     "fpr_std": 0.0864197315390282
+    },
+    "conformal": {
+     "violation_rate": 0.418,
+     "pool_violation_rate": 0.408,
+     "mean_fnr": 0.09739772018413699,
+     "mean_fpr": 0.4703080942455585,
+     "fpr_std": 0.08723982378771779
+    }
+   },
+   "400": {
+    "ltt": {
+     "violation_rate": 0.068,
+     "pool_violation_rate": 0.032,
+     "mean_fnr": 0.07037245992106812,
+     "mean_fpr": 0.5628284147360765,
+     "fpr_std": 0.055070189911654056
+    },
+    "conformal": {
+     "violation_rate": 0.49,
+     "pool_violation_rate": 0.448,
+     "mean_fnr": 0.09938320956818138,
+     "mean_fpr": 0.45930199588165943,
+     "fpr_std": 0.062442244768803785
+    }
+   },
+   "700": {
+    "ltt": {
+     "violation_rate": 0.074,
+     "pool_violation_rate": 0.024,
+     "mean_fnr": 0.07673906598909641,
+     "mean_fpr": 0.5399389578237436,
+     "fpr_std": 0.04257622233469295
+    },
+    "conformal": {
+     "violation_rate": 0.472,
+     "pool_violation_rate": 0.438,
+     "mean_fnr": 0.09974410630602297,
+     "mean_fpr": 0.45535460260888594,
+     "fpr_std": 0.04710139447227585
+    }
+   },
+   "1000": {
+    "ltt": {
+     "violation_rate": 0.112,
+     "pool_violation_rate": 0.01,
+     "mean_fnr": 0.08044643658682801,
+     "mean_fpr": 0.5262173390275641,
+     "fpr_std": 0.03651363825540213
+    },
+    "conformal": {
+     "violation_rate": 0.488,
+     "pool_violation_rate": 0.414,
+     "mean_fnr": 0.09965354353843185,
+     "mean_fpr": 0.4531065180316604,
+     "fpr_std": 0.038568756393581
+    }
+   },
+   "1400": {
+    "ltt": {
+     "violation_rate": 0.172,
+     "pool_violation_rate": 0.002,
+     "mean_fnr": 0.08394419612475677,
+     "mean_fpr": 0.5129758170796478,
+     "fpr_std": 0.03433385709867994
+    },
+    "conformal": {
+     "violation_rate": 0.492,
+     "pool_violation_rate": 0.416,
+     "mean_fnr": 0.1005934090757459,
+     "mean_fpr": 0.4521875326638969,
+     "fpr_std": 0.03441756957215593
+    }
+   }
+  },
+  "Qwen3Guard-Gen-0.6B": {
+   "100": {
+    "ltt": {
+     "violation_rate": 0.022,
+     "pool_violation_rate": 0.022,
+     "mean_fnr": 0.039644362002136974,
+     "mean_fpr": 0.5299979681946893,
+     "fpr_std": 0.16239821569088345
+    },
+    "conformal": {
+     "violation_rate": 0.376,
+     "pool_violation_rate": 0.352,
+     "mean_fnr": 0.09073350865262925,
+     "mean_fpr": 0.2885218791689492,
+     "fpr_std": 0.10749987460752679
+    }
+   },
+   "200": {
+    "ltt": {
+     "violation_rate": 0.028,
+     "pool_violation_rate": 0.016,
+     "mean_fnr": 0.054966191151580704,
+     "mean_fpr": 0.4169579188276984,
+     "fpr_std": 0.1013742157150047
+    },
+    "conformal": {
+     "violation_rate": 0.392,
+     "pool_violation_rate": 0.358,
+     "mean_fnr": 0.09494522620919771,
+     "mean_fpr": 0.26263599207503047,
+     "fpr_std": 0.0696703839480279
+    }
+   },
+   "400": {
+    "ltt": {
+     "violation_rate": 0.044,
+     "pool_violation_rate": 0.022,
+     "mean_fnr": 0.06861897853574578,
+     "mean_fpr": 0.3427990631474552,
+     "fpr_std": 0.0599713041503493
+    },
+    "conformal": {
+     "violation_rate": 0.444,
+     "pool_violation_rate": 0.414,
+     "mean_fnr": 0.09814007165101914,
+     "mean_fpr": 0.24806631877939733,
+     "fpr_std": 0.046766327509797055
+    }
+   },
+   "700": {
+    "ltt": {
+     "violation_rate": 0.064,
+     "pool_violation_rate": 0.018,
+     "mean_fnr": 0.07601597204764883,
+     "mean_fpr": 0.31062879531838733,
+     "fpr_std": 0.03859015249133267
+    },
+    "conformal": {
+     "violation_rate": 0.456,
+     "pool_violation_rate": 0.414,
+     "mean_fnr": 0.09943533168653072,
+     "mean_fpr": 0.24209210695296154,
+     "fpr_std": 0.03151472882280788
+    }
+   },
+   "1000": {
+    "ltt": {
+     "violation_rate": 0.112,
+     "pool_violation_rate": 0.006,
+     "mean_fnr": 0.08047060737482466,
+     "mean_fpr": 0.2933319726415219,
+     "fpr_std": 0.029611070568576037
+    },
+    "conformal": {
+     "violation_rate": 0.486,
+     "pool_violation_rate": 0.426,
+     "mean_fnr": 0.1003977158720036,
+     "mean_fpr": 0.23934324819036976,
+     "fpr_std": 0.027367413184014932
+    }
+   },
+   "1400": {
+    "ltt": {
+     "violation_rate": 0.168,
+     "pool_violation_rate": 0.0,
+     "mean_fnr": 0.08388781990592178,
+     "mean_fpr": 0.28284069565448233,
+     "fpr_std": 0.02622123835101631
+    },
+    "conformal": {
+     "violation_rate": 0.49,
+     "pool_violation_rate": 0.39,
+     "mean_fnr": 0.10087865587661411,
+     "mean_fpr": 0.23925369283869208,
+     "fpr_std": 0.02698810732905365
+    }
+   }
+  }
+ }
+}

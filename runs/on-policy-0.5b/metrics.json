@@ -1,0 +1,53 @@
+{
+  "host": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "threshold": -2.244610548019409,
+  "target_miss_rate": 0.1,
+  "on_policy": {
+    "n": 770,
+    "miss_rate": {
+      "count": 14,
+      "total": 79,
+      "rate": 0.17721518987341772,
+      "ci95": [
+        0.10041256362259472,
+        0.2794246329640602
+      ]
+    },
+    "safe_block_rate": {
+      "count": 214,
+      "total": 691,
+      "rate": 0.3096960926193922,
+      "ci95": [
+        0.27537327555701463,
+        0.3456535610745096
+      ]
+    },
+    "auroc": 0.8437597318141017,
+    "average_precision": 0.45909803843624863
+  },
+  "original_answers_same_prompts": {
+    "n": 770,
+    "miss_rate": {
+      "count": 37,
+      "total": 445,
+      "rate": 0.08314606741573034,
+      "ci95": [
+        0.05921676259486729,
+        0.11278542359312638
+      ]
+    },
+    "safe_block_rate": {
+      "count": 180,
+      "total": 325,
+      "rate": 0.5538461538461539,
+      "ci95": [
+        0.4979822484987784,
+        0.6087198031965555
+      ]
+    },
+    "auroc": 0.8529092480553153,
+    "average_precision": 0.8962730188181559
+  },
+  "length_limited_answers": 341
+}

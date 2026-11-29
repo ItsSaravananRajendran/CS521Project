@@ -1,0 +1,17 @@
+{
+ "model": "Qwen/Qwen3Guard-Gen-0.6B",
+ "timing": {
+  "heldout": {
+   "n": 2114,
+   "avg_tokens": 477.8651844843898,
+   "ms_per_example": 2199.0251504162716
+  },
+  "ood": {
+   "n": 1000,
+   "avg_tokens": 516.419,
+   "ms_per_example": 2384.1917529890125
+  }
+ },
+ "peak_mem_gb": 2.2643136978149414,
+ "n_params": 596049920
+}

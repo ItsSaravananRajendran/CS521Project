@@ -1,0 +1,11 @@
+# torch is intentionally NOT listed: keep the cluster's preinstalled build, or install one matching the driver, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128   (driver reports CUDA 12.8)
+# A plain `pip install torch` pulls a CUDA 13 build that fails on older drivers ("NVIDIA driver ... too old").
+transformers>=4.51
+accelerate
+datasets
+huggingface_hub
+scikit-learn
+scipy
+matplotlib
+numpy>=2

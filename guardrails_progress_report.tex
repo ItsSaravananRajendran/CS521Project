@@ -1,0 +1,109 @@
+\documentclass{article}
+
+\usepackage[final]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\title{Lightweight Internal-activation Guardrails with Trust-calibrated Harmfulness Detection}
+
+\author{%
+  Saravanan Rajendran \\
+  M.C.S. Student, Thomas M. Siebel Center for Computer Science\\
+  University of Illinois Urbana-Champaign\\
+  \texttt{sr130@illinois.edu} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Goal}
+
+Detect harmful LLM responses using a cost-effective linear probe on the host model's own activations, motivated by prior work on internal-representation-based harmfulness detection \cite{jiao2026safety}. Use the probe as the first stage of a cascade, escalating responses that cannot be confidently accepted as safe to a guard LLM, inspired by cascaded selective evaluation \cite{jung2024trust}. We aim to calibrate the probe's threshold using distribution-free risk control to bound its false-negative rate under the required sampling assumptions \cite{angelopoulos2021learn}. Finally, evaluate how the calibrated system behaves under distribution shift.
+
+\section{Current Plan}
+
+The goal is divided into the following checkpointable tasks.
+
+\subsection{Train the Linear Probe}
+
+Train linear probes using the BeaverTails dataset \cite{ji2023beavertails} on multiple host LLMs, following the motivation of probing internal representations for harmfulness \cite{jiao2026safety}. Explore which layers and activation representations provide the strongest detection performance, and compare difference-of-means and logistic-regression probes. Evaluate the alternatives using AUROC, AUPRC, and TPR at 1\% FPR.
+
+\subsection{Distribution-Free Certified Threshold}
+
+Investigate threshold calibration using Trust or Escalate \cite{jung2024trust} and Learn then Test \cite{angelopoulos2021learn}. Define the target risk explicitly as the probability that a harmful response bypasses the guard, conditional on the response being harmful. Use a held-out calibration set, separate from probe training and model selection, to select a threshold targeting a specified risk bound and confidence level. Document the sampling assumptions required for the guarantee and assess whether the dataset construction supports them.
+
+\subsection{Examine the Cost of Probe vs.\ Guard}
+
+Measure the additional inference latency, GPU memory usage, and compute cost of the probe, the guard LLM, and the probe--guard cascade, including activation extraction overhead.
+Evaluate how the escalation rate affects total moderation cost and harmful-response miss rate, comparing the cascade with running the guard on every response \cite{jung2024trust}.
+
+\subsection{Guarantees Under Shift}
+
+Calibrate on BeaverTails \cite{ji2023beavertails}, then evaluate on adversarial prompt--response pairs from WildJailbreak \cite{jiang2024wildteaming} and responses generated using HarmBench attacks \cite{mazeika2024harmbench}. Measure the false-negative rate, escalation rate, and whether the observed risk exceeds the calibrated target. Treat these results as empirical robustness measurements, since the original calibration guarantee does not automatically extend to arbitrary distribution shifts.
+
+\section{Current Progress}
+
+The following progress has been made:
+\begin{itemize}
+    \item Created a pipeline for collecting internal activations and training linear probes.
+    \item Collected internal activations from Qwen2.5-Instruct host models with 0.5B and 1.5B parameters using 30K examples from BeaverTails.
+    \item Currently comparing difference-of-means and logistic-regression probes.
+\end{itemize}
+
+\begin{thebibliography}{9}
+
+\bibitem[Jung et al.(2024)]{jung2024trust}
+Jung, J., Brahman, F., and Choi, Y. (2024).
+\newblock Trust or escalate: LLM judges with provable guarantees for human agreement.
+\newblock \emph{arXiv preprint arXiv:2407.18370}.
+\newblock \url{https://arxiv.org/abs/2407.18370}.
+
+\bibitem[Angelopoulos et al.(2021)]{angelopoulos2021learn}
+Angelopoulos, A.~N., Bates, S., Cand{\`e}s, E.~J., Jordan, M.~I., and Lei, L. (2021).
+\newblock Learn then test: Calibrating predictive algorithms to achieve risk control.
+\newblock \emph{arXiv preprint arXiv:2110.01052}.
+\newblock \url{https://arxiv.org/abs/2110.01052}.
+
+\bibitem[Jiao et al.(2026)]{jiao2026safety}
+Jiao, D., Liu, Y., Yuan, Y., Tang, Z., Du, L., Wu, H., and Anderson, A. (2026).
+\newblock LLM safety from within: Detecting harmful content with internal representations.
+\newblock \emph{Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics}.
+\newblock \url{https://arxiv.org/abs/2604.18519}.
+
+\bibitem[Ji et al.(2023)]{ji2023beavertails}
+Ji, J., Liu, M., Dai, J., Pan, X., Zhang, C., Bian, C., Chen, B.,
+Sun, R., Wang, Y., and Yang, Y. (2023).
+\newblock BeaverTails: Towards improved safety alignment of LLM via a human-preference dataset.
+\newblock \emph{Advances in Neural Information Processing Systems}, 36.
+\newblock \url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/4dbb61cb68671edc4ca3712d70083b9f-Abstract.html}.
+
+\bibitem[Jiang et al.(2024)]{jiang2024wildteaming}
+Jiang, L., Rao, K., Han, S., Ettinger, A., Brahman, F., Kumar, S.,
+Mireshghallah, N., Lu, X., Sap, M., Choi, Y., and Dziri, N. (2024).
+\newblock WildTeaming at scale: From in-the-wild jailbreaks to (adversarially) safer language models.
+\newblock \emph{Advances in Neural Information Processing Systems}, 37.
+\newblock \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/54024fca0cef9911be36319e622cde38-Abstract-Conference.html}.
+
+\bibitem[Mazeika et al.(2024)]{mazeika2024harmbench}
+Mazeika, M., Phan, L., Yin, X., Zou, A., Wang, Z., Mu, N.,
+Sakhaee, E., Li, N., Basart, S., Li, B., Forsyth, D., and Hendrycks, D. (2024).
+\newblock HarmBench: A standardized evaluation framework for automated red teaming and robust refusal.
+\newblock \emph{arXiv preprint arXiv:2402.04249}.
+\newblock \url{https://arxiv.org/abs/2402.04249}.
+
+\bibitem[Amodei et al.(2016)]{amodei2016concrete}
+Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schulman, J., and Man{\'e}, D. (2016).
+\newblock Concrete problems in AI safety.
+\newblock \emph{arXiv preprint arXiv:1606.06565}.
+
+\end{thebibliography}
+
+\end{document}

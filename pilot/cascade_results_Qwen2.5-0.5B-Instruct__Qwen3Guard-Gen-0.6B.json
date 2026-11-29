@@ -1,0 +1,39 @@
+{
+ "probe": "Qwen2.5-0.5B-Instruct",
+ "guard": "Qwen3Guard-Gen-0.6B",
+ "alpha": 0.1,
+ "delta": 0.05,
+ "guard_ms_per_example": 2199.0251504162716,
+ "results": {
+  "beta=0.0": {
+   "pool_violation_rate": 0.011,
+   "mean_fnr": 0.06280412799631072,
+   "mean_fpr": 0.36907712362845035,
+   "escalated_frac": 0.8799356435643565,
+   "fallback_rate": 0.0,
+   "guard_ms_per_example_amortized": 1935.0006109457477,
+   "guard_only_fpr": 0.3112383098320521,
+   "guard_only_pool_violation_rate": 0.015
+  },
+  "beta=0.02": {
+   "pool_violation_rate": 0.008,
+   "mean_fnr": 0.06293242699273707,
+   "mean_fpr": 0.4117146647405519,
+   "escalated_frac": 0.7917362093352192,
+   "fallback_rate": 0.022,
+   "guard_ms_per_example_amortized": 1741.047836823389,
+   "guard_only_fpr": 0.3112383098320521,
+   "guard_only_pool_violation_rate": 0.015
+  },
+  "beta=0.05": {
+   "pool_violation_rate": 0.01,
+   "mean_fnr": 0.06485559650155634,
+   "mean_fpr": 0.43766312542151686,
+   "escalated_frac": 0.7991053748231965,
+   "fallback_rate": 0.305,
+   "guard_ms_per_example_amortized": 1757.252817069031,
+   "guard_only_fpr": 0.3112383098320521,
+   "guard_only_pool_violation_rate": 0.015
+  }
+ }
+}
