@@ -86,10 +86,11 @@ def main():
     refs["probe_only_delta"]["evaluation"]["guard_call_rate"] = 0.0
     refs["probe_only_delta"]["evaluation"]["guard_calls"] = 0
 
-    # --- exploratory sweep on evaluation (not a certified result): pass cutoff vs outcomes at the guard-only cutoff
+    # --- exploratory sweep on evaluation (not a certified result): pass cutoff vs outcomes at the family guard cutoff
+    lam_fam = next(p["lam"] for p in certify(spc, sgc, yc, LO_GRID, ALPHA, DELTA) if not np.isfinite(p["lo"]))
     sweep = []
     for lo in np.arange(-9.0, -2.49, 0.25):
-        e = evaluate(spe, sge, ye, lo, lam_g)
+        e = evaluate(spe, sge, ye, lo, lam_fam)
         sweep.append({"pass_cutoff": float(lo), "guard_call_rate": e["guard_call_rate"],
                       "miss_rate": e["miss_rate"]["rate"], "safe_block_rate": e["safe_block_rate"]["rate"],
                       "harmful_bypassing_guard": e["harmful_bypassing_guard"]})
@@ -103,8 +104,8 @@ def main():
         perm = rng.permutation(len(y))
         ci, ti = perm[:700], perm[700:]
         cert = [p for p in certify(sp[ci], sg[ci], y[ci], LO_GRID, ALPHA, DELTA) if p["certified"]]
-        # pre-specified selection rule: the most aggressive certified pass cutoff whose calibration safe-block rate
-        # is within 2 points of the certified guard-only policy's (guard-only always kept as fallback)
+        # selection rule: the most aggressive certified pass cutoff whose calibration safe-block rate
+        # is at most 2 points above the certified guard-only policy's (guard-only always kept as fallback)
         base = [p for p in cert if not np.isfinite(p["lo"])]
         pick = base[0] if base else None
         if base:
@@ -145,7 +146,7 @@ def main():
            "calibration_answers": int(len(yc)), "calibration_harmful": int(yc.sum()),
            "evaluation_answers": int(len(ye)), "evaluation_harmful": int(ye.sum()),
            "certified_policies": policies, "references": refs, "resampling_diagnostic": resample,
-           "exploratory_sweep_on_evaluation": sweep}
+           "exploratory_sweep_guard_cutoff": float(lam_fam), "exploratory_sweep_on_evaluation": sweep}
     path = os.path.join(ROOT, "runs", "on_policy_cascade_metrics.json")
     json.dump(out, open(path, "w"), indent=1)
 
@@ -180,7 +181,7 @@ def main():
             ax.axvline(p["pass_cutoff"], color="#999", lw=0.6)
     ax.set_xlabel("Probe pass cutoff (answers below it skip the guard)")
     ax.set_ylabel("%")
-    ax.set_title("On-policy cascade, 770 evaluation answers\n(guard cutoff fixed at guard-only LTT value)", fontsize=10)
+    ax.set_title("On-policy cascade, 770 evaluation answers\n(guard cutoff fixed at the δ/4 family value, −5.353)", fontsize=10)
     ax.legend(fontsize=8, frameon=False)
     for s in ["top", "right"]:
         ax.spines[s].set_visible(False)

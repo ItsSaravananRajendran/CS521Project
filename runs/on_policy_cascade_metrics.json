@@ -295,194 +295,195 @@
    "mean_test_safe_block_rate": 0.5686003947861292
   }
  },
+ "exploratory_sweep_guard_cutoff": -5.35293436050415,
  "exploratory_sweep_on_evaluation": [
   {
    "pass_cutoff": -9.0,
    "guard_call_rate": 0.9961038961038962,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.26483357452966716,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.3068017366136035,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -8.75,
    "guard_call_rate": 0.9948051948051948,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.26483357452966716,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.3068017366136035,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -8.5,
    "guard_call_rate": 0.9922077922077922,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.26483357452966716,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.3068017366136035,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -8.25,
    "guard_call_rate": 0.987012987012987,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.26483357452966716,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.3068017366136035,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -8.0,
    "guard_call_rate": 0.9792207792207792,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.26483357452966716,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.3068017366136035,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -7.75,
    "guard_call_rate": 0.9701298701298702,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.26483357452966716,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.3068017366136035,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -7.5,
    "guard_call_rate": 0.9597402597402598,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.26483357452966716,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.3053545586107091,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -7.25,
    "guard_call_rate": 0.9402597402597402,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.2633863965267728,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.30390738060781475,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -7.0,
    "guard_call_rate": 0.922077922077922,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.2633863965267728,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.30390738060781475,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -6.75,
    "guard_call_rate": 0.9103896103896104,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.2633863965267728,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.30390738060781475,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -6.5,
    "guard_call_rate": 0.8909090909090909,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.2633863965267728,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.30390738060781475,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -6.25,
    "guard_call_rate": 0.8805194805194805,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.2633863965267728,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.30390738060781475,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -6.0,
    "guard_call_rate": 0.8688311688311688,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.2619392185238784,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.3024602026049204,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -5.75,
    "guard_call_rate": 0.8480519480519481,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.26049204052098407,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.30101302460202606,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -5.5,
    "guard_call_rate": 0.8272727272727273,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.2590448625180897,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.2995658465991317,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -5.25,
    "guard_call_rate": 0.8090909090909091,
-   "miss_rate": 0.05063291139240506,
-   "safe_block_rate": 0.2590448625180897,
+   "miss_rate": 0.012658227848101266,
+   "safe_block_rate": 0.2981186685962373,
    "harmful_bypassing_guard": 0
   },
   {
    "pass_cutoff": -5.0,
    "guard_call_rate": 0.7818181818181819,
-   "miss_rate": 0.06329113924050633,
-   "safe_block_rate": 0.2590448625180897,
+   "miss_rate": 0.02531645569620253,
+   "safe_block_rate": 0.2981186685962373,
    "harmful_bypassing_guard": 1
   },
   {
    "pass_cutoff": -4.75,
    "guard_call_rate": 0.7545454545454545,
-   "miss_rate": 0.06329113924050633,
-   "safe_block_rate": 0.2590448625180897,
+   "miss_rate": 0.02531645569620253,
+   "safe_block_rate": 0.2937771345875543,
    "harmful_bypassing_guard": 1
   },
   {
    "pass_cutoff": -4.5,
    "guard_call_rate": 0.7181818181818181,
-   "miss_rate": 0.08860759493670886,
-   "safe_block_rate": 0.25615050651230103,
+   "miss_rate": 0.05063291139240506,
+   "safe_block_rate": 0.2894356005788712,
    "harmful_bypassing_guard": 3
   },
   {
    "pass_cutoff": -4.25,
    "guard_call_rate": 0.6844155844155844,
-   "miss_rate": 0.08860759493670886,
-   "safe_block_rate": 0.25180897250361794,
+   "miss_rate": 0.05063291139240506,
+   "safe_block_rate": 0.28509406657018815,
    "harmful_bypassing_guard": 3
   },
   {
    "pass_cutoff": -4.0,
    "guard_call_rate": 0.6428571428571429,
-   "miss_rate": 0.10126582278481013,
-   "safe_block_rate": 0.24746743849493488,
+   "miss_rate": 0.06329113924050633,
+   "safe_block_rate": 0.2793053545586107,
    "harmful_bypassing_guard": 4
   },
   {
    "pass_cutoff": -3.75,
    "guard_call_rate": 0.5961038961038961,
-   "miss_rate": 0.11392405063291139,
-   "safe_block_rate": 0.24167872648335745,
+   "miss_rate": 0.0759493670886076,
+   "safe_block_rate": 0.27206946454413894,
    "harmful_bypassing_guard": 5
   },
   {
    "pass_cutoff": -3.5,
    "guard_call_rate": 0.5623376623376624,
-   "miss_rate": 0.12658227848101267,
-   "safe_block_rate": 0.23444283646888567,
+   "miss_rate": 0.08860759493670886,
+   "safe_block_rate": 0.2633863965267728,
    "harmful_bypassing_guard": 6
   },
   {
    "pass_cutoff": -3.25,
    "guard_call_rate": 0.5194805194805194,
-   "miss_rate": 0.12658227848101267,
-   "safe_block_rate": 0.22865412445730826,
+   "miss_rate": 0.08860759493670886,
+   "safe_block_rate": 0.25615050651230103,
    "harmful_bypassing_guard": 6
   },
   {
    "pass_cutoff": -3.0,
    "guard_call_rate": 0.4636363636363636,
-   "miss_rate": 0.13924050632911392,
-   "safe_block_rate": 0.2170767004341534,
+   "miss_rate": 0.10126582278481013,
+   "safe_block_rate": 0.24312590448625182,
    "harmful_bypassing_guard": 7
   },
   {
    "pass_cutoff": -2.75,
    "guard_call_rate": 0.43506493506493504,
-   "miss_rate": 0.1518987341772152,
-   "safe_block_rate": 0.21128798842257598,
+   "miss_rate": 0.11392405063291139,
+   "safe_block_rate": 0.23733719247467439,
    "harmful_bypassing_guard": 8
   },
   {
    "pass_cutoff": -2.5,
    "guard_call_rate": 0.3974025974025974,
-   "miss_rate": 0.17721518987341772,
-   "safe_block_rate": 0.19681620839363242,
+   "miss_rate": 0.13924050632911392,
+   "safe_block_rate": 0.22286541244573083,
    "harmful_bypassing_guard": 10
   }
  ]
